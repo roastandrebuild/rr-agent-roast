@@ -1,0 +1,222 @@
+{
+  "rubric_version": "1.0",
+  "scope": {
+    "date": "2026-12-17",
+    "mode": "local review",
+    "sample": [
+      "demo-site/index.html",
+      "demo-site/contact.html"
+    ],
+    "goal": "Fictional demonstration of evidence coverage"
+  },
+  "decision": "not enough evidence",
+  "primary_journey_observed": false,
+  "quality": null,
+  "coverage": 3.0,
+  "criteria": [
+    {
+      "id": "UX-01",
+      "state": "unknown",
+      "evidence": "Not assessed in this fictional example."
+    },
+    {
+      "id": "UX-02",
+      "state": "unknown",
+      "evidence": "Not assessed in this fictional example."
+    },
+    {
+      "id": "UX-03",
+      "state": "unknown",
+      "evidence": "Not assessed in this fictional example."
+    },
+    {
+      "id": "UX-04",
+      "state": "unknown",
+      "evidence": "Not assessed in this fictional example."
+    },
+    {
+      "id": "UI-01",
+      "state": "unknown",
+      "evidence": "Not assessed in this fictional example."
+    },
+    {
+      "id": "UI-02",
+      "state": "unknown",
+      "evidence": "Not assessed in this fictional example."
+    },
+    {
+      "id": "UI-03",
+      "state": "unknown",
+      "evidence": "Not assessed in this fictional example."
+    },
+    {
+      "id": "UI-04",
+      "state": "unknown",
+      "evidence": "Not assessed in this fictional example."
+    },
+    {
+      "id": "AX-01",
+      "state": "unknown",
+      "evidence": "Not assessed in this fictional example."
+    },
+    {
+      "id": "AX-02",
+      "state": "unknown",
+      "evidence": "Not assessed in this fictional example."
+    },
+    {
+      "id": "AX-03",
+      "state": "unknown",
+      "evidence": "Not assessed in this fictional example."
+    },
+    {
+      "id": "AX-04",
+      "state": "unknown",
+      "evidence": "Not assessed in this fictional example."
+    },
+    {
+      "id": "SEO-01",
+      "state": "partial",
+      "evidence": "demo-site/index.html and contact.html have the same title; the pages have distinct H1s."
+    },
+    {
+      "id": "SEO-02",
+      "state": "unknown",
+      "evidence": "Not assessed in this fictional example."
+    },
+    {
+      "id": "SEO-03",
+      "state": "unknown",
+      "evidence": "Not assessed in this fictional example."
+    },
+    {
+      "id": "SEO-04",
+      "state": "unknown",
+      "evidence": "Not assessed in this fictional example."
+    },
+    {
+      "id": "PF-01",
+      "state": "unknown",
+      "evidence": "Not assessed in this fictional example."
+    },
+    {
+      "id": "PF-02",
+      "state": "unknown",
+      "evidence": "Not assessed in this fictional example."
+    },
+    {
+      "id": "PF-03",
+      "state": "unknown",
+      "evidence": "Not assessed in this fictional example."
+    },
+    {
+      "id": "PF-04",
+      "state": "unknown",
+      "evidence": "Not assessed in this fictional example."
+    },
+    {
+      "id": "CV-01",
+      "state": "unknown",
+      "evidence": "Not assessed in this fictional example."
+    },
+    {
+      "id": "CV-02",
+      "state": "unknown",
+      "evidence": "Not assessed in this fictional example."
+    },
+    {
+      "id": "CV-03",
+      "state": "unknown",
+      "evidence": "Not assessed in this fictional example."
+    },
+    {
+      "id": "CV-04",
+      "state": "unknown",
+      "evidence": "Not assessed in this fictional example."
+    },
+    {
+      "id": "AR-01",
+      "state": "unknown",
+      "evidence": "Not assessed in this fictional example."
+    },
+    {
+      "id": "AR-02",
+      "state": "unknown",
+      "evidence": "Not assessed in this fictional example."
+    },
+    {
+      "id": "AR-03",
+      "state": "unknown",
+      "evidence": "Not assessed in this fictional example."
+    },
+    {
+      "id": "AR-04",
+      "state": "unknown",
+      "evidence": "Not assessed in this fictional example."
+    },
+    {
+      "id": "MT-01",
+      "state": "unknown",
+      "evidence": "Not assessed in this fictional example."
+    },
+    {
+      "id": "MT-02",
+      "state": "unknown",
+      "evidence": "Not assessed in this fictional example."
+    },
+    {
+      "id": "MT-03",
+      "state": "unknown",
+      "evidence": "Not assessed in this fictional example."
+    },
+    {
+      "id": "MT-04",
+      "state": "unknown",
+      "evidence": "Not assessed in this fictional example."
+    },
+    {
+      "id": "DA-01",
+      "state": "unknown",
+      "evidence": "Not assessed in this fictional example."
+    },
+    {
+      "id": "DA-02",
+      "state": "unknown",
+      "evidence": "Not assessed in this fictional example."
+    },
+    {
+      "id": "DA-03",
+      "state": "unknown",
+      "evidence": "Not assessed in this fictional example."
+    },
+    {
+      "id": "DA-04",
+      "state": "unknown",
+      "evidence": "Not assessed in this fictional example."
+    },
+    {
+      "id": "LT-01",
+      "state": "unknown",
+      "evidence": "Not assessed in this fictional example."
+    },
+    {
+      "id": "LT-02",
+      "state": "unknown",
+      "evidence": "Not assessed in this fictional example."
+    },
+    {
+      "id": "LT-03",
+      "state": "unknown",
+      "evidence": "Not assessed in this fictional example."
+    },
+    {
+      "id": "LT-04",
+      "state": "unknown",
+      "evidence": "Not assessed in this fictional example."
+    }
+  ],
+  "findings": [],
+  "limitations": [
+    "Example only; no browser or runtime observations."
+  ]
+}

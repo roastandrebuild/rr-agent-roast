@@ -1,0 +1,73 @@
+{
+  "rubric_version": "1.0",
+  "overall": {
+    "quality": null,
+    "coverage": 3.0,
+    "applicable_weight": 100.0,
+    "verified_weight": 3.0
+  },
+  "quality_withheld": true,
+  "pillars": {
+    "UX": {
+      "quality": null,
+      "coverage": 0.0,
+      "applicable_weight": 14.0,
+      "verified_weight": 0
+    },
+    "UI": {
+      "quality": null,
+      "coverage": 0.0,
+      "applicable_weight": 10.0,
+      "verified_weight": 0
+    },
+    "AX": {
+      "quality": null,
+      "coverage": 0.0,
+      "applicable_weight": 12.0,
+      "verified_weight": 0
+    },
+    "SEO": {
+      "quality": 50.0,
+      "coverage": 25.0,
+      "applicable_weight": 12.0,
+      "verified_weight": 3.0
+    },
+    "PF": {
+      "quality": null,
+      "coverage": 0.0,
+      "applicable_weight": 12.0,
+      "verified_weight": 0
+    },
+    "CV": {
+      "quality": null,
+      "coverage": 0.0,
+      "applicable_weight": 10.0,
+      "verified_weight": 0
+    },
+    "AR": {
+      "quality": null,
+      "coverage": 0.0,
+      "applicable_weight": 10.0,
+      "verified_weight": 0
+    },
+    "MT": {
+      "quality": null,
+      "coverage": 0.0,
+      "applicable_weight": 8.0,
+      "verified_weight": 0
+    },
+    "DA": {
+      "quality": null,
+      "coverage": 0.0,
+      "applicable_weight": 8.0,
+      "verified_weight": 0
+    },
+    "LT": {
+      "quality": null,
+      "coverage": 0.0,
+      "applicable_weight": 4.0,
+      "verified_weight": 0
+    }
+  },
+  "warning": "Scores are heuristic and depend on the supplied evidence judgments; this tool cannot verify them."
+}

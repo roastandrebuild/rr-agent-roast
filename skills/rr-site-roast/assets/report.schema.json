@@ -1,0 +1,231 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "RR Site Roast report",
+  "type": "object",
+  "required": [
+    "rubric_version",
+    "scope",
+    "decision",
+    "primary_journey_observed",
+    "criteria",
+    "findings",
+    "limitations"
+  ],
+  "properties": {
+    "rubric_version": {
+      "const": "1.0"
+    },
+    "scope": {
+      "type": "object",
+      "required": [
+        "date",
+        "mode",
+        "sample",
+        "goal"
+      ],
+      "properties": {
+        "date": {
+          "type": "string",
+          "format": "date"
+        },
+        "mode": {
+          "type": "string"
+        },
+        "sample": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "goal": {
+          "type": "string"
+        }
+      }
+    },
+    "decision": {
+      "enum": [
+        "hold",
+        "conditional",
+        "ready within reviewed scope",
+        "not enough evidence"
+      ]
+    },
+    "primary_journey_observed": {
+      "type": "boolean"
+    },
+    "quality": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 100
+    },
+    "coverage": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 100
+    },
+    "criteria": {
+      "type": "array",
+      "minItems": 40,
+      "maxItems": 40,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "state",
+          "evidence"
+        ],
+        "properties": {
+          "id": {
+            "enum": [
+              "UX-01",
+              "UX-02",
+              "UX-03",
+              "UX-04",
+              "UI-01",
+              "UI-02",
+              "UI-03",
+              "UI-04",
+              "AX-01",
+              "AX-02",
+              "AX-03",
+              "AX-04",
+              "SEO-01",
+              "SEO-02",
+              "SEO-03",
+              "SEO-04",
+              "PF-01",
+              "PF-02",
+              "PF-03",
+              "PF-04",
+              "CV-01",
+              "CV-02",
+              "CV-03",
+              "CV-04",
+              "AR-01",
+              "AR-02",
+              "AR-03",
+              "AR-04",
+              "MT-01",
+              "MT-02",
+              "MT-03",
+              "MT-04",
+              "DA-01",
+              "DA-02",
+              "DA-03",
+              "DA-04",
+              "LT-01",
+              "LT-02",
+              "LT-03",
+              "LT-04"
+            ]
+          },
+          "state": {
+            "enum": [
+              "pass",
+              "partial",
+              "fail",
+              "unknown",
+              "not_applicable"
+            ]
+          },
+          "evidence": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "pillar",
+          "priority",
+          "title",
+          "grade",
+          "locator",
+          "observation",
+          "impact",
+          "remediation",
+          "acceptance_test",
+          "effort"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "pillar": {
+            "type": "string",
+            "minLength": 1
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "locator": {
+            "type": "string",
+            "minLength": 1
+          },
+          "observation": {
+            "type": "string",
+            "minLength": 1
+          },
+          "impact": {
+            "type": "string",
+            "minLength": 1
+          },
+          "remediation": {
+            "type": "string",
+            "minLength": 1
+          },
+          "acceptance_test": {
+            "type": "string",
+            "minLength": 1
+          },
+          "grade": {
+            "enum": [
+              "measured",
+              "observed"
+            ]
+          },
+          "priority": {
+            "enum": [
+              "P0",
+              "P1",
+              "P2",
+              "P3"
+            ]
+          },
+          "effort": {
+            "enum": [
+              "S",
+              "M",
+              "L"
+            ]
+          }
+        }
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "evidence_requests": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

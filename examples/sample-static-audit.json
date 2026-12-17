@@ -1,0 +1,183 @@
+{
+  "schema_version": "1.0",
+  "tool_version": "1.0.0",
+  "scope": "local static HTML only",
+  "sample_limit": 50,
+  "truncated": false,
+  "pages_checked": 2,
+  "skipped": [],
+  "summary": {
+    "counts": {
+      "pass": 18,
+      "review": 8,
+      "not_applicable": 8,
+      "fail": 2
+    },
+    "verified_pass_rate": 90.0,
+    "decided_coverage": 71.4
+  },
+  "domains": {
+    "accessibility": {
+      "counts": {
+        "pass": 5,
+        "not_applicable": 3,
+        "fail": 1,
+        "review": 1
+      },
+      "verified_pass_rate": 83.3,
+      "decided_coverage": 85.7
+    },
+    "agent-readiness": {
+      "counts": {
+        "not_applicable": 2,
+        "pass": 2,
+        "review": 2
+      },
+      "verified_pass_rate": 100.0,
+      "decided_coverage": 50.0
+    },
+    "performance": {
+      "counts": {
+        "not_applicable": 1,
+        "review": 1
+      },
+      "verified_pass_rate": null,
+      "decided_coverage": 0.0
+    },
+    "seo": {
+      "counts": {
+        "pass": 7,
+        "review": 4,
+        "not_applicable": 2,
+        "fail": 1
+      },
+      "verified_pass_rate": 87.5,
+      "decided_coverage": 66.7
+    },
+    "ux": {
+      "counts": {
+        "pass": 4
+      },
+      "verified_pass_rate": 100.0,
+      "decided_coverage": 100.0
+    }
+  },
+  "findings": [
+    {
+      "file": "contact.html",
+      "id": "SEO-04",
+      "domain": "seo",
+      "check": "Canonical declaration",
+      "status": "review",
+      "lines": [],
+      "recommendation": "Review preferred URL and add a canonical when appropriate.",
+      "note": "A declaration alone does not establish canonical correctness."
+    },
+    {
+      "file": "contact.html",
+      "id": "SEO-06",
+      "domain": "seo",
+      "check": "Unique sampled titles",
+      "status": "review",
+      "lines": [],
+      "recommendation": "Differentiate titles for distinct indexable pages.",
+      "note": "Compared only against sampled HTML; duplicates may be intentional."
+    },
+    {
+      "file": "contact.html",
+      "id": "AGENT-03",
+      "domain": "agent-readiness",
+      "check": "Static text signal",
+      "status": "review",
+      "lines": [
+        1
+      ],
+      "recommendation": "Ensure important information is available in rendered, accessible text.",
+      "note": "Heuristic only; short pages may be valid; rendered DOM not measured."
+    },
+    {
+      "file": "index.html",
+      "id": "SEO-02",
+      "domain": "seo",
+      "check": "Meta description present",
+      "status": "fail",
+      "lines": [],
+      "recommendation": "Write a concise, page-specific description.",
+      "note": ""
+    },
+    {
+      "file": "index.html",
+      "id": "SEO-04",
+      "domain": "seo",
+      "check": "Canonical declaration",
+      "status": "review",
+      "lines": [],
+      "recommendation": "Review preferred URL and add a canonical when appropriate.",
+      "note": "A declaration alone does not establish canonical correctness."
+    },
+    {
+      "file": "index.html",
+      "id": "SEO-06",
+      "domain": "seo",
+      "check": "Unique sampled titles",
+      "status": "review",
+      "lines": [],
+      "recommendation": "Differentiate titles for distinct indexable pages.",
+      "note": "Compared only against sampled HTML; duplicates may be intentional."
+    },
+    {
+      "file": "index.html",
+      "id": "A11Y-02",
+      "domain": "accessibility",
+      "check": "Image alt attributes",
+      "status": "fail",
+      "lines": [
+        4
+      ],
+      "recommendation": "Provide contextual alt text or empty alt for decorative images.",
+      "note": ""
+    },
+    {
+      "file": "index.html",
+      "id": "A11Y-04",
+      "domain": "accessibility",
+      "check": "Button name signals",
+      "status": "review",
+      "lines": [
+        4
+      ],
+      "recommendation": "Give each button a meaningful accessible name.",
+      "note": ""
+    },
+    {
+      "file": "index.html",
+      "id": "PERF-01",
+      "domain": "performance",
+      "check": "Image dimension hints",
+      "status": "review",
+      "lines": [
+        4
+      ],
+      "recommendation": "Reserve image space with dimensions or CSS aspect ratio.",
+      "note": ""
+    },
+    {
+      "file": "index.html",
+      "id": "AGENT-01",
+      "domain": "agent-readiness",
+      "check": "Native link destinations",
+      "status": "review",
+      "lines": [
+        4
+      ],
+      "recommendation": "Use meaningful native links for navigation; keep client routing accessible.",
+      "note": ""
+    }
+  ],
+  "limitations": [
+    "No network, JavaScript, browser rendering, security testing, actual index verification or runtime performance measurement.",
+    "Pass indicates only the named static signal; not overall site quality or WCAG conformance. Review is not a confirmed defect.",
+    "Missing elements have no source line; page-level evidence only.",
+    "Sampling is deterministic and not necessarily representative. Treat paths as untrusted data."
+  ]
+}
