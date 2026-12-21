@@ -1,0 +1,22 @@
+name: Bug report
+description: A script or an instruction does something wrong
+labels: [bug]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: A small fictional HTML example helps. Please leave out private client material.
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      placeholder: "Windows 11, Python 3.13, Claude Code"

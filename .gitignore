@@ -1,3 +1,13 @@
 __pycache__/
 *.pyc
 .venv/
+
+# AI assistant files stay on this computer
+.claude/
+.claude-plugin/
+CLAUDE.md
+CLAUDE.local.md
+.codex/
+.agents/
+AGENTS.md
+AGENTS.override.md

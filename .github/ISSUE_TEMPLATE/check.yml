@@ -1,0 +1,20 @@
+name: Propose a check
+description: Suggest a new check or improve an existing one
+labels: [enhancement]
+body:
+  - type: textarea
+    id: check
+    attributes:
+      label: What should it check, and why does it matter to people?
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: What evidence shows a pass or a fail?
+    validations:
+      required: true
+  - type: textarea
+    id: exceptions
+    attributes:
+      label: When does it not apply?

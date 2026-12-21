@@ -1,19 +1,68 @@
+<p align="center">
+  <a href="https://agents.roastandrebuild.com/skills/rr-site-roast/"><img src=".github/assets/banner.png" width="100%" alt="RR Site Roast: website audits by your AI agent, with evidence for every finding. Bars show the weight of its ten review areas."></a>
+</p>
+
 <h1 align="center">RR Site Roast</h1>
 <p align="center"><strong>Roast the interface. Respect the people. Rebuild with evidence.</strong></p>
-<p align="center">One portable AI skill for evidence-based website and digital product audits.</p>
 <p align="center">
-  <a href="https://roastandrebuild.com/"><img alt="Roast &amp; Rebuild website" src="https://img.shields.io/badge/Roast%20%26%20Rebuild-FF6A00?style=for-the-badge"></a>
-  <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/License-MIT-353535?style=for-the-badge"></a>
-  <a href="https://github.com/roastandrebuild/rr-agent-roast/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/roastandrebuild/rr-agent-roast?style=for-the-badge&amp;logo=github&amp;color=FF6A00"></a>
-  <a href="https://agentskills.io/specification"><img alt="Agent Skills format" src="https://img.shields.io/badge/Agent%20Skills-Portable-353535?style=for-the-badge"></a>
+  <a href="https://github.com/roastandrebuild/rr-agent-roast/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/roastandrebuild/rr-agent-roast?color=FF6A00"></a>
+  <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-353535"></a>
+  <a href="https://agentskills.io/specification"><img alt="Agent Skills format" src="https://img.shields.io/badge/format-Agent%20Skills-353535"></a>
 </p>
 <p align="center">
-  <a href="#install">Install</a> · <a href="#use">Usage</a> · <a href="skills/rr-site-roast/SKILL.md">Skill instructions</a> · <a href="UNIVERSAL-PROMPT.md">Universal prompt</a>
+  <a href="#install">Install</a> · <a href="#use">Use</a> · <a href="#try-it-without-an-ai">Try it without an AI</a> · <a href="#what-it-checks">What it checks</a> · <a href="https://agents.roastandrebuild.com/skills/rr-site-roast/">Website</a>
 </p>
 
 ---
 
-## Choose your AI agent
+RR Site Roast is an open-source skill that teaches an AI agent to audit websites, web apps, static exports and design screenshots. Each finding says how it is known, and the results become a prioritized, testable rebuild plan.
+
+- **It can refuse to give a grade.** Quality and evidence are scored separately. Below 70% evidence, or if the main journey was not observed, there is no overall grade.
+- **It reads, and changes nothing by default.** No remote security scanning, no automatic publishing, no telemetry of its own. Your AI agent may handle data in its own way.
+- **Its scripts run offline.** 18 HTML checks and a score calculator, using only Python's standard library. No API keys.
+
+## Install
+
+1. Get the skill: [download the latest release](https://github.com/roastandrebuild/rr-agent-roast/releases/latest) or clone the repository.
+2. Copy the **whole** `rr-site-roast` folder, not only `SKILL.md`, into your agent's skills folder.
+3. Restart or reload your agent.
+
+For Claude Code, on macOS, Linux or Git Bash, from your project folder:
+
+```sh
+git clone https://github.com/roastandrebuild/rr-agent-roast.git
+mkdir -p .claude/skills
+cp -R rr-agent-roast/skills/rr-site-roast .claude/skills/
+```
+
+In Windows PowerShell:
+
+```powershell
+git clone https://github.com/roastandrebuild/rr-agent-roast.git
+New-Item -ItemType Directory -Force .claude/skills
+Copy-Item -Recurse rr-agent-roast/skills/rr-site-roast .claude/skills/
+```
+
+For another agent, change the folder:
+
+| Host | Typical project-level destination |
+|---|---|
+| Codex | `.agents/skills/rr-site-roast/` |
+| Claude Code | `.claude/skills/rr-site-roast/` |
+| GitHub Copilot | `.github/skills/rr-site-roast/` |
+| Cursor | `.cursor/skills/rr-site-roast/` or supported shared directory |
+| Gemini CLI (versions supporting skills) | `.gemini/skills/rr-site-roast/` or supported shared directory |
+| Other Agent Skills hosts | Their documented skills directory |
+| Chat-only assistants | Paste `UNIVERSAL-PROMPT.md` and supply your artifacts |
+
+Folders can differ between versions, so check your agent's documentation.
+
+> [!NOTE]
+> The skill follows the open [Agent Skills format](https://agentskills.io/specification). No host has been integration-tested in this release. If you try one, [tell us how it went](https://github.com/roastandrebuild/rr-agent-roast/issues/new/choose).
+
+<details>
+<summary><strong>Supported options by platform</strong></summary>
+<br>
 
 **Agent Skills installation** — for compatible versions of the following coding agents:
 
@@ -41,62 +90,15 @@
 </table>
 </div>
 
-Native skill discovery depends on the host and version; use the [universal prompt](UNIVERSAL-PROMPT.md) when native skills are unavailable. These are intended usage options, not a claim of certified compatibility or affiliation. No host has been integration-tested in this release.
+These are intended usage options, not a claim of certified compatibility or affiliation.
 
-<sub>Brand icons from [Lobe Icons](https://github.com/lobehub/lobe-icons); badges by [Shields.io](https://shields.io/). Third-party marks belong to their respective owners and identify the platforms only.</sub>
+<sub>Brand icons from [Lobe Icons](https://github.com/lobehub/lobe-icons); badges by [Shields.io](https://shields.io/). Third-party marks belong to their owners and only identify the platforms.</sub>
 
----
-
-**An evidence-first product quality skill by Roast & Rebuild.** Audit websites, web apps, local static exports and design screenshots. Turn findings into a prioritized, testable rebuild plan. Website: [roastandrebuild.com](https://roastandrebuild.com/).
-
-## What makes this different
-
-- One portable Agent Skills directory, plus a standalone prompt for chat-only assistants.
-- Ten weighted pillars and 40 explicit criteria: UX, UI, accessibility, SEO, performance, conversion, agent readiness, maintainability, privacy/defensive assurance and localization/trust.
-- 18 deterministic offline HTML checks with page/line evidence, five outcome states and explicit limitations; no network, API keys, or external packages required.
-- Separate quality and evidence coverage. Withhold an overall grade when the primary journey or sufficient evidence is missing.
-- Machine-readable reports, deterministic rubric calculator, before/after workflow, acceptance tests, and reproducible local examples.
-- Read-only by default. No remote security scanning, arbitrary code execution, or automatic publishing. No built-in telemetry; your host agent may have its own data handling.
-
-## Install
-
-Download or clone this public repository. Copy the **whole** `skills/rr-site-roast` directory, not just its SKILL.md, into your agent's skills directory. Restart/reload the agent if needed.
-
-| Host | Typical project-level destination |
-|---|---|
-| Codex | `.agents/skills/rr-site-roast/` |
-| Claude Code | `.claude/skills/rr-site-roast/` |
-| GitHub Copilot | `.github/skills/rr-site-roast/` |
-| Cursor | `.cursor/skills/rr-site-roast/` or supported shared directory |
-| Gemini CLI (versions supporting skills) | `.gemini/skills/rr-site-roast/` or supported shared directory |
-| Other Agent Skills hosts | Their documented skills directory |
-| Chat-only assistants | Paste `UNIVERSAL-PROMPT.md` and supply your artifacts |
-
-Paths may vary by host/version. Check your host documentation. Some hosts share `.agents/skills/`. Native discovery and tools are host-dependent, not guaranteed on all AI agents. The standard is documented at https://agentskills.io/specification. GitHub CLI versions that support skill installation can use `gh skill install roastandrebuild/rr-agent-roast rr-site-roast` with appropriate agent/scope options (see `gh skill install --help`). No host was integration-tested in this release.
-
-Clone the repository:
-
-```sh
-git clone https://github.com/roastandrebuild/rr-agent-roast.git
-```
-
-For a local project, for example (POSIX shell):
-
-```sh
-mkdir -p .agents/skills
-cp -R /path/to/rr-agent-roast/skills/rr-site-roast .agents/skills/
-```
-
-Windows PowerShell:
-
-```powershell
-New-Item -ItemType Directory -Force .agents/skills
-Copy-Item -Recurse C:/path/to/rr-agent-roast/skills/rr-site-roast .agents/skills/
-```
+</details>
 
 ## Use
 
-Ask your agent in natural language (or use its skill invocation interface):
+Ask in plain language:
 
 ```text
 Use rr-site-roast to review my website's mobile UX and SEO from these screenshots.
@@ -105,38 +107,93 @@ Use rr-site-roast to compare these two release reports with the same rubric.
 Use rr-site-roast to plan a rebuild without changing my brand identity.
 ```
 
-The skill chooses the appropriate evidence scope. Public website observations are limited to ordinary user-facing pages. Owner-provided assurance documents are reviewed defensively; this is not a penetration testing tool. For full runtime and business evaluation, provide screenshots, existing measurements and journey recordings. A static HTML audit cannot certify WCAG conformance, SEO results, security or live performance.
+The more you supply, the more it can assess: screenshots, performance measurements and recordings of the main journey all count as evidence.
 
-## Run without an AI
+## Try it without an AI
 
-Python 3.9+; standard library only. From this repository:
+You need Python 3.9 or later. From the repository folder, audit the fictional demo site:
 
 ```sh
 python skills/rr-site-roast/scripts/audit_html.py examples/demo-site --summary
-python skills/rr-site-roast/scripts/score_report.py examples/sample-report.json
-python -m unittest discover -s tests -v
 ```
 
-The HTML helper accepts a file or static export directory and outputs JSON to stdout; `--max-pages` controls sampling (1–200, default 50). It skips symlinks and common dependency folders, caps file reads at 1 MB, and doesn't execute JavaScript. `review` means a human/agent should check context; it is not a proven defect. Pass rate is not an overall audit grade. Exit 2 means no pages were checked or invalid arguments. The score calculator takes judgments already recorded against the rubric; it cannot validate the supporting evidence.
+It checks two pages and returns JSON. One of the findings:
 
-## Structure
+```json
+{
+  "file": "index.html",
+  "id": "A11Y-02",
+  "domain": "accessibility",
+  "check": "Image alt attributes",
+  "status": "fail",
+  "lines": [4],
+  "recommendation": "Provide contextual alt text or empty alt for decorative images."
+}
+```
+
+Then score a sample report. This one has too little evidence, so the grade is withheld:
+
+```sh
+python skills/rr-site-roast/scripts/score_report.py examples/sample-report.json
+```
+
+<details>
+<summary><strong>Script options and limits</strong></summary>
+<br>
+
+- The HTML checker accepts one file or a static export folder. `--max-pages` sets the sample size (1 to 200, default 50).
+- It skips symlinks and common dependency folders, reads files up to 1 MB, and does not run JavaScript.
+- `review` means a person or agent should look at the context. It is not a proven defect.
+- The pass rate is not an overall audit grade.
+- Exit code 2 means no pages were checked or the arguments were invalid.
+- The score calculator uses judgments already recorded in a report. It cannot check the evidence behind them.
+
+</details>
+
+## What it checks
+
+Ten areas, four checks each. The [full rubric](skills/rr-site-roast/references/rubric.md) defines all 40.
+
+| Area | Weight |
+|---|---:|
+| User experience | 14 |
+| Accessibility | 12 |
+| Search and discovery | 12 |
+| Performance | 12 |
+| Interface | 10 |
+| Conversion | 10 |
+| Agent readiness | 10 |
+| Maintainability | 8 |
+| Privacy and assurance | 8 |
+| Localization and trust | 4 |
+
+It is not a penetration testing tool, and an audit cannot certify WCAG conformance, security, search rankings or live performance.
+
+## What's in the repository
 
 ```text
 skills/rr-site-roast/
-  SKILL.md
-  scripts/          Offline HTML audit and rubric scoring
-  references/       Rubric, measurement, agent readiness, assurance, rebuild
-  assets/           Report template and JSON schema
-UNIVERSAL-PROMPT.md  Chat-only version
-examples/           Fictional HTML fixture and generated reports
-tests/              Regression tests
-.github/workflows/  Python CI
+  SKILL.md           Instructions the agent follows
+  scripts/           Offline HTML checks and rubric scoring
+  references/        Rubric, measurement, agent readiness, assurance, rebuild
+  assets/            Report template and JSON schema
+UNIVERSAL-PROMPT.md  Version for chat assistants without skill support
+examples/            Fictional demo site and sample reports
+tests/               Regression tests
 ```
 
-## Comparison and attribution
+## Contributing
+
+Bug reports, better checks and host test results are welcome. Start with [CONTRIBUTING.md](CONTRIBUTING.md). Changes are listed in the [changelog](CHANGELOG.md), and security problems go through [SECURITY.md](SECURITY.md).
+
+<details>
+<summary><strong>How it differs from roast-skill</strong></summary>
+<br>
 
 The public [janderswag/roast-skill](https://github.com/janderswag/roast-skill) is a repository audit oriented toward Claude Code, with six modules, verifier integrations and live browser checks. RR Site Roast is independently written and emphasizes cross-agent portability, product/UI/UX evaluation, evidence coverage, localization and agent usability. It is intentionally not a replacement for that project's security scanners or live instrumentation. No comparative benchmark has been performed; no affiliation is claimed.
 
+</details>
+
 ## License
 
-MIT (proposed for this release; verify ownership and licensing before publishing). Contributions should include reproducible evidence, tests and honest limitations. Do not submit private customer material.
+[MIT](LICENSE). Made by [Roast & Rebuild](https://roastandrebuild.com/), an independent digital engineering and AI studio in Morocco. More skills are planned at [RR Agent Lab](https://agents.roastandrebuild.com/).

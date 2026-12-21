@@ -1,0 +1,25 @@
+name: Host test result
+description: Tell us how the skill worked in your AI agent
+body:
+  - type: input
+    id: host
+    attributes:
+      label: Agent and version
+    validations:
+      required: true
+  - type: dropdown
+    id: result
+    attributes:
+      label: Result
+      options:
+        - Worked
+        - Partly worked
+        - Did not work
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Where you installed it, what you asked, and what happened
+    validations:
+      required: true
